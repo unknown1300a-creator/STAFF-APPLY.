@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MR ABU Server Staff Application</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #202124;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 90%;
+      padding: 30px 40px 60px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+    }
+    h1 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 28px;
+      color: #202124;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #3c4043;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #dadce0;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+      resize: vertical;
+      color: #202124;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #1a73e8;
+      outline: none;
+      box-shadow: 0 0 4px #1a73e8;
+    }
+    textarea {
+      min-height: 80px;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #155ab6;
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 12px;
+      color: #5f6368;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .footer a {
+      color: #5f6368;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>MR ABU Server Staff Application Form</h1>
+    <form id="staffForm" novalidate>
+      <label for="name">What is your name? *</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="age">What is your age? *</label>
+      <input type="text" id="age" name="age" required />
+
+      <label for="experience">Share your experience for staff team *</label>
+      <textarea id="experience" name="experience" required></textarea>
+
+      <label for="commands">Share basic bot commands you know *</label>
+      <textarea id="commands" name="commands" required></textarea>
+
+      <label for="discordName">What is your Discord name? *</label>
+      <input type="text" id="discordName" name="discordName" required />
+
+      <label for="bullyingReact">Your reaction if your senior is bullying some people *</label>
+      <textarea id="bullyingReact" name="bullyingReact" required></textarea>
+
+      <label for="innocentBuyingReact">Your reaction if some people are bullying innocent members *</label>
+      <textarea id="innocentBuyingReact" name="innocentBuyingReact" required></textarea>
+
+      <label for="timezone">What is your time zone? *</label>
+      <input type="text" id="timezone" name="timezone" required />
+
+      <label for="wakeTime">What is your wake time zone? *</label>
+      <input type="text" id="wakeTime" name="wakeTime" required />
+
+      <label for="joining">Why are you joining MR ABU staff community? *</label>
+      <textarea id="joining" name="joining" required></textarea>
+
+      <button type="submit">Submit</button>
+      <div class="message" id="message"></div>
+    </form>
+
+    <div class="footer">
+      This content is neither created nor endorsed by Google. - Contact form owner - 
+      <a href="#">Terms of Service</a> - <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('staffForm');
+    const messageDiv = document.getElementById('message');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        messageDiv.style.color = 'red';
+        messageDiv.textContent = 'Please fill all required fields!';
+        return;
+      }
+
+      const data = {
+        name: form.name.value.trim(),
+        age: form.age.value.trim(),
+        experience: form.experience.value.trim(),
+        commands: form.commands.value.trim(),
+        discordName: form.discordName.value.trim(),
+        bullyingReact: form.bullyingReact.value.trim(),
+        innocentBuyingReact: form.innocentBuyingReact.value.trim(),
+        timezone: form.timezone.value.trim(),
+        wakeTime: form.wakeTime.value.trim(),
+        joining: form.joining.value.trim(),
+      };
+
+      // Send to Discord webhook
+      fetch('https://canary.discord.com/api/webhooks/1422947127050371303/nGvy7ZWMESsVBLxCXfIuNqV1-O-2NDQM-85TeNenPLfQ7vdmf7iul0dA0km1egMuTI2c', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          content: `**New MR ABU Staff Application Submitted:**\n` +
+                   `Name: ${data.name}\n` +
+                   `Age: ${data.age}\n` +
+                   `Experience: ${data.experience}\n` +
+                   `Commands: ${data.commands}\n` +
+                   `Discord Name: ${data.discordName}\n` +
+                   `Reaction to Senior Bullying: ${data.bullyingReact}\n` +
+                   `Reaction to Innocent Bullying: ${data.innocentBuyingReact}\n` +
+                   `Time Zone: ${data.timezone}\n` +
+                   `Wake Time Zone: ${data.wakeTime}\n` +
+                   `Joining Reason: ${data.joining}`
+        })
+      }).then(res => {
+        if (res.ok) {
+          messageDiv.style.color = 'green';
+          messageDiv.textContent = 'Application submitted successfully!';
+          form.reset();
+
+          // You can add email sending here if you want (e.g., EmailJS)
+        } else {
+          throw new Error('Failed to send webhook');
+        }
+      }).catch(err => {
+        messageDiv.style.color = 'red';
+        messageDiv.textContent = 'Error submitting application. Please try again.';
+        console.error(err);
+      });
+    });
+  </script>
+</body>
+</html>
